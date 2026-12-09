@@ -3,10 +3,6 @@ import { Platform } from 'react-native';
 import { detectIntent, rank } from './intent';
 import { isOpenable, readableFormats } from './formats';
 
-// Busca em fontes abertas e gratuitas (sem chave de API):
-//  - HQ / Livros: Internet Archive
-//  - Livros: Project Gutenberg (Gutendex)
-//  - Artigos: OpenAlex
 export const KINDS = [
   { key: 'all', label: 'Tudo' },
   { key: 'hq', label: 'HQ' },
@@ -19,10 +15,8 @@ const IA = 'https://archive.org';
 
 const PROXY = process.env.EXPO_PUBLIC_PROXY_URL;
 
-// Na web, se o navegador bloquear por CORS e houver proxy próprio, repete a chamada por ele.
 const TIMEOUT_MS = 8000;
 
-// fetch com limite de tempo: uma fonte lenta não pode segurar a busca inteira.
 function timedFetch(url, signal) {
   const c = new AbortController();
   const timer = setTimeout(() => c.abort(), TIMEOUT_MS);
@@ -53,11 +47,10 @@ async function getJson(url, signal) {
   return res.json();
 }
 
-// Remove caracteres especiais do Lucene que quebrariam a consulta.
 const clean = (q) => q.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g, ' ').replace(/\s+/g, ' ').trim();
 
 async function searchArchive(query, kind, signal) {
-  // Busca só em título/autor: ~4x mais rápida que a busca em texto completo.
+
   const t = clean(query).split(' ').join(' AND ');
   const scope =
     kind === 'hq'
@@ -68,7 +61,7 @@ async function searchArchive(query, kind, signal) {
     `${IA}/advancedsearch.php?q=${encodeURIComponent(q)}` +
     '&fl[]=identifier&fl[]=title&fl[]=creator&fl[]=format&rows=40&output=json&sort[]=downloads+desc';
   const data = await getJson(url, signal);
-  // Só entram itens com ao menos um formato que o app abre (descarta empréstimos criptografados etc.).
+
   return data.response.docs
     .map((d) => ({ d, formats: readableFormats(d.format) }))
     .filter(({ formats }) => formats.length)
@@ -126,10 +119,8 @@ async function searchManga(query, signal) {
   });
 }
 
-// Repositórios do GitHub que reúnem livros; ao abrir, o app lista os PDF/EPUB do repositório.
 const GH_TOKEN = process.env.EXPO_PUBLIC_GITHUB_TOKEN;
 
-// GitHub sem token permite só 60 chamadas/hora: com EXPO_PUBLIC_GITHUB_TOKEN o limite sobe para 5000.
 async function ghJson(url, signal) {
   const headers = { Accept: 'application/vnd.github+json', ...(GH_TOKEN ? { Authorization: `Bearer ${GH_TOKEN}` } : {}) };
   const res = await fetch(url, { signal, headers });
@@ -137,7 +128,6 @@ async function ghJson(url, signal) {
   return res.json();
 }
 
-// Quantos PDFs (de até 100 MB) o repositório tem; o resultado fica em cache para não gastar a cota.
 async function countRepoPdfs(fullName, signal) {
   const key = `v2:ghpdf:${fullName}`;
   const cached = await cacheGet(key);
@@ -148,8 +138,6 @@ async function countRepoPdfs(fullName, signal) {
   return n;
 }
 
-// Só aparecem repositórios que realmente contêm ao menos um .pdf. Se não der para verificar
-// (limite da API, erro de rede), o repositório fica de fora em vez de aparecer sem garantia.
 async function searchGithub(query, signal) {
   const q = `${clean(query)} (pdf OR ebook OR livro OR book) in:name,description,topics`;
   const data = await ghJson(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&per_page=10`, signal);
@@ -196,13 +184,11 @@ export async function getMangaChapters(mangaId) {
   return [...byNumber.values()];
 }
 
-// URLs das imagens de um capítulo (versão otimizada "data-saver" para carregar mais rápido).
 export async function getChapterPages(chapterId) {
   const d = await getJson(`${MANGADEX}/at-home/server/${chapterId}`);
   return d.chapter.dataSaver.map((f) => `${d.baseUrl}/data-saver/${d.chapter.hash}/${f}`);
 }
 
-// Somente arquivos .pdf de um repositório do GitHub.
 export async function listRepoFiles(fullName) {
   const d = await ghJson(`https://api.github.com/repos/${fullName}/git/trees/HEAD?recursive=1`);
   return (d.tree || [])
@@ -219,7 +205,6 @@ export async function listRepoFiles(fullName) {
     });
 }
 
-// Wikisource (obras em domínio público, inclusive em português). A página vira EPUB ao abrir.
 async function searchWikisource(query, signal) {
   const url = `https://pt.wikisource.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=10&format=json&origin=*`;
   const data = await getJson(url, signal);
@@ -277,8 +262,6 @@ async function searchArticles(query, signal) {
     .filter((a) => a.title && a.resolve);
 }
 
-// Consulta as fontes do tipo `kind` ('all' = todas) e entrega os resultados ordenados por
-// relevância assim que cada fonte responde, sem esperar pela mais lenta.
 async function runSearch(q, kind, { signal, onResults, onProgress }) {
   const key = `v2:${kind}:${q.toLowerCase()}`;
   const cached = await cacheGet(key);
@@ -291,7 +274,7 @@ async function runSearch(q, kind, { signal, onResults, onProgress }) {
     acc = rank([...acc, ...list.filter(isOpenable)], q, null);
     onResults && onResults(acc);
   };
-  // Fábricas: só as fontes do filtro escolhido são consultadas.
+
   const T = {
     hq: [() => searchArchive(q, 'hq', signal)],
     manga: [() => searchManga(q, signal)],
@@ -311,9 +294,6 @@ async function runSearch(q, kind, { signal, onResults, onProgress }) {
   return acc;
 }
 
-// Em "Tudo", entende o que a pessoa procura: palavra-chave ("livro", "mangá", "artigo"…)
-// restringe o tipo; senão busca em tudo e o tipo do melhor resultado vira a intenção (`onIntent`).
-// Se a busca restrita não achar nada, tenta de novo em todas as categorias.
 export async function search(query, kind, opts = {}) {
   const { onIntent } = opts;
   if (kind !== 'all') return runSearch(query, kind, opts);
@@ -327,8 +307,6 @@ export async function search(query, kind, opts = {}) {
   return out;
 }
 
-// Descobre o melhor formato de um item do Internet Archive.
-// Ordem: CBZ > EPUB > PDF > texto OCR (vira PDF) > leitor online incorporado.
 export async function resolveArchive(identifier) {
   const meta = await getJson(`${IA}/metadata/${identifier}`);
   const files = meta.files || [];
@@ -340,7 +318,7 @@ export async function resolveArchive(identifier) {
   if (epub) return { type: 'epub', url: dl(epub) };
   const pdf = find(/\.pdf$/i);
   if (pdf) return { type: 'pdf', url: dl(pdf) };
-  // Outros formatos: o app converte sozinho (FB2/DOCX/TXT no aparelho; MOBI/AZW3/DJVU no servidor).
+
   const other = find(/\.(fb2|mobi|azw3|docx|djvu)$/i);
   if (other) return { type: other.name.split('.').pop().toLowerCase(), url: dl(other) };
   const txt = files.find((f) => /_djvu\.txt$/i.test(f.name));
