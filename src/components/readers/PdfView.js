@@ -2,11 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import * as FileSystem from 'expo-file-system/legacy';
-import { fileSize, readChunkBase64 } from '../files';
-import { addMarker, getMarkers, removeMarker } from '../highlights';
+import { fileSize, readChunkBase64 } from '../../services/files';
+import { addMarker, getMarkers, removeMarker } from '../../storage/highlights';
 import MarkerBar from './MarkerBar';
 import pdfViewerHtml from './pdfViewerHtml';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 const CHUNK = 3 * 256 * 1024; // múltiplo de 3 => base64 sem padding no meio
 

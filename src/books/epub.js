@@ -1,5 +1,5 @@
 import JSZip from 'jszip';
-import { readBase64 } from './files';
+import { readBase64 } from '../services/files';
 
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`, 'i'));

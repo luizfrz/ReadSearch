@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Image, PanResponder, Text, useWindowDimensions, View } from 'react-native';
-import { captureToFile } from '../share';
+import { captureToFile } from '../../services/share';
 import JSZip from 'jszip';
-import { readBase64 } from '../files';
-import { addMarker, getMarkers, removeMarker } from '../highlights';
-import { colors } from '../theme';
+import { readBase64 } from '../../services/files';
+import { addMarker, getMarkers, removeMarker } from '../../storage/highlights';
+import { colors } from '../../theme';
 
 const IMG = /\.(jpe?g|png|webp|gif)$/i;
 const MIME = { png: 'image/png', webp: 'image/webp', gif: 'image/gif' };

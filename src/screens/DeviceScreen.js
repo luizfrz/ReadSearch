@@ -4,8 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { clearDownloads, fmtBytes, getMemoryInfo } from '../device';
-import { clearCache } from '../cache';
+import { clearDownloads, fmtBytes, getMemoryInfo } from '../services/device';
+import { clearCache } from '../storage/cache';
 import { colors } from '../theme';
 import { WelcomeContext } from '../welcome';
 

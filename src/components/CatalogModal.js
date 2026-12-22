@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { CATALOG_COLORS } from '../catalogs';
+import { CATALOG_COLORS } from '../storage/catalogs';
 import { colors } from '../theme';
 
 // Criar ou editar um catálogo (nome + cor). Com `catalog`, também permite excluir.

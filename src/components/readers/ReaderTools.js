@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { MARKER_COLORS } from '../highlights';
-import { colors } from '../theme';
+import { MARKER_COLORS } from '../../storage/highlights';
+import { colors } from '../../theme';
 
 // Ferramentas de leitura, no lado esquerdo: o ícone de ferramenta abre/fecha o painel.
 export default function ReaderTools({ can, state, on }) {

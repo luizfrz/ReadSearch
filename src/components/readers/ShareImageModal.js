@@ -2,8 +2,8 @@ import React, { useRef, useState } from 'react';
 import { ActivityIndicator, Modal, Pressable, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
-import { captureAndShare, captureToFile, shareToWhatsApp } from '../share';
-import { colors } from '../theme';
+import { captureAndShare, captureToFile, shareToWhatsApp } from '../../services/share';
+import { colors } from '../../theme';
 
 const THEMES = [
   ['#0b1b4d', '#5b7bd5'],

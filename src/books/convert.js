@@ -3,7 +3,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import JSZip from 'jszip';
 import { buildEpub } from './epubBuilder';
 import { LOCAL_CONVERT, NATIVE, SERVER_CONVERT } from './formats';
-import { readBase64, readChunkBase64 } from './files';
+import { readBase64, readChunkBase64 } from '../services/files';
 
 const PROXY = process.env.EXPO_PUBLIC_PROXY_URL && process.env.EXPO_PUBLIC_PROXY_URL.replace(/\/$/, '');
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

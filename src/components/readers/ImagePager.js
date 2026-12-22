@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Image, Text, useWindowDimensions, View } from 'react-native';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 function Page({ uri, width, height }) {
   const [state, setState] = useState('loading');

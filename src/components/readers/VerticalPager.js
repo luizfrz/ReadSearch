@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, Image, Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 // Uma página de mangá na largura da tela; a altura vem da proporção real da imagem.
 function Page({ uri, width, marked, selected, onTap }) {

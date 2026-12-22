@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 export default function EpubControls({ index, total, onPrev, onNext }) {
   const btn = (name, on, disabled) => (

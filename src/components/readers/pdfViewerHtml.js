@@ -1,4 +1,4 @@
-import { PDF_LIB, PDF_WORKER } from '../pdfjsBundle';
+import { PDF_LIB, PDF_WORKER } from '../../pdfjsBundle';
 
 const esc = (s) => s.replace(/<\/script/gi, '<\\/script');
 

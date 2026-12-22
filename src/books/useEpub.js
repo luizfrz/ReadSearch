@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { loadEpub, renderChapter } from './epub';
-import { addMarker, getHighlights, getMarkers, removeMarker, setHighlight, shareQuote } from './highlights';
+import { addMarker, getHighlights, getMarkers, removeMarker, setHighlight, shareQuote } from '../storage/highlights';
 
 // Estado do leitor de EPUB: capítulo atual, parágrafo selecionado e marcações salvas.
 export function useEpub({ uri, bookId, title, author, initialPage = 0, onPage, marker, controlRef }) {

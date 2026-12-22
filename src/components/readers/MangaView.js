@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { getChapterPages, getMangaChapters } from '../api';
+import { getChapterPages, getMangaChapters } from '../../services/api';
 import ImagePager from './ImagePager';
 import VerticalPager from './VerticalPager';
-import { getHighlights, setHighlight } from '../highlights';
-import { shareRemoteImage } from '../share';
-import { colors } from '../theme';
+import { getHighlights, setHighlight } from '../../storage/highlights';
+import { shareRemoteImage } from '../../services/share';
+import { colors } from '../../theme';
 
 // Lista de capítulos do MangaDex; ao escolher um, abre as páginas.
 // `initialPage`/`onPage` guardam o índice do último capítulo aberto.

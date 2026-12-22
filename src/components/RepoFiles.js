@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { listRepoFiles } from '../api';
-import { fmtBytes } from '../device';
+import { listRepoFiles } from '../services/api';
+import { fmtBytes } from '../services/device';
 import { colors } from '../theme';
 
 // Livros (PDF/EPUB/CBZ) encontrados num repositório do GitHub.

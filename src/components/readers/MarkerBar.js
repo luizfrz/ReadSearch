@@ -1,8 +1,8 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { MARKER_COLORS } from '../highlights';
-import { colors } from '../theme';
+import { MARKER_COLORS } from '../../storage/highlights';
+import { colors } from '../../theme';
 
 // Marca-texto: com um trecho selecionado, escolha a cor para destacá-lo; toque num destaque para removê-lo.
 export default function MarkerBar({ range, onColor, onErase, onClose }) {

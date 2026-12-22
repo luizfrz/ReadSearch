@@ -7,11 +7,11 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system/legacy';
 import BookCard from '../components/BookCard';
-import { getLibrary, removeFromLibrary, removeManyFromLibrary } from '../storage';
-import { READABLE, extOf } from '../formats';
+import { getLibrary, removeFromLibrary, removeManyFromLibrary } from '../storage/storage';
+import { READABLE, extOf } from '../books/formats';
 import CatalogModal from '../components/CatalogModal';
 import ItemSheet from '../components/ItemSheet';
-import { createCatalog, deleteCatalog, getCatalogs, removeItemFromAll, removeItemsFromAll, toggleInCatalog, updateCatalog } from '../catalogs';
+import { createCatalog, deleteCatalog, getCatalogs, removeItemFromAll, removeItemsFromAll, toggleInCatalog, updateCatalog } from '../storage/catalogs';
 import { colors } from '../theme';
 
 export default function LibraryScreen({ navigation }) {

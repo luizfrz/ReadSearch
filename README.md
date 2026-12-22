@@ -69,24 +69,30 @@ npm run ios        # exige macOS + Xcode
 App.js                      Navegação, tema e splash
 index.js                    Registro do app
 src/
-  api.js                    Busca nas fontes, resolução de arquivos do Internet Archive
-  cache.js                  Cache de buscas + buscas recentes
-  storage.js                Biblioteca (salvar/listar/remover)
-  files.js                  Download, web → PDF, leitura base64
-  device.js                 Memória/armazenamento do aparelho
   theme.js                  Cores
-  components/
-    Splash.js               Tela de abertura animada
-    BookCard.js, Cover.js   Cartão e capa (com fallback em gradiente)
-    Skeleton.js             Placeholder animado de carregamento
-    PdfView.js              Leitor de PDF (WebView + pdf.js)
-    PdfView.web.js          Leitor de PDF na web (iframe)
-    CbzView.js              Leitor de HQ em CBZ
+  welcome.js                Estado das boas-vindas
+  services/                 Rede e integrações com o aparelho
+    api.js                  Busca nas fontes, resolução de arquivos do Internet Archive
+    files.js                Download, web → PDF, leitura base64
+    share.js                Captura e compartilhamento de imagem
+    device.js               Memória/armazenamento do aparelho
+    intent.js               Arquivos abertos a partir de outros apps
+  storage/                  Persistência local (AsyncStorage)
+    storage.js              Biblioteca (salvar/listar/remover)
+    cache.js                Cache de buscas + buscas recentes
+    catalogs.js             Catálogos
+    highlights.js           Destaques, marcas e notas
+  books/                    Formatos e conversão
+    formats.js, convert.js, epub.js, epubBuilder.js, useEpub.js
+  components/               Componentes de interface (cartões, modais, splash)
+    readers/                Leitores (PDF, EPUB, CBZ, mangá) e suas ferramentas
   screens/
     SearchScreen.js         Busca
     LibraryScreen.js        Biblioteca + importar arquivo
     ReaderScreen.js         Orquestra a abertura do conteúdo
     DeviceScreen.js         Memória do aparelho
+server/proxy.js             Proxy e conversão (Node)
+scripts/build-pdfjs.js      Gera src/pdfjsBundle.js (pdf.js offline)
 ```
 
 ## Fluxo do app

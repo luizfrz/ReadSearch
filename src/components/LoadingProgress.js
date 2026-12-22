@@ -3,7 +3,7 @@ import { Animated, Easing, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme';
-import { fmtBytes } from '../device';
+import { fmtBytes } from '../services/device';
 
 // Tela de carregamento do leitor. `progress` de 0 a 1 mostra barra real (download);
 // `null` mostra barra indeterminada (etapas sem tamanho conhecido).

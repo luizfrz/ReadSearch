@@ -1,7 +1,7 @@
-import { cacheGet, cacheSet } from './cache';
+import { cacheGet, cacheSet } from '../storage/cache';
 import { Platform } from 'react-native';
 import { detectIntent, rank } from './intent';
-import { isOpenable, readableFormats } from './formats';
+import { isOpenable, readableFormats } from '../books/formats';
 
 export const KINDS = [
   { key: 'all', label: 'Tudo' },

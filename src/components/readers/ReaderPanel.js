@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, Text, TextInput, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 // Painel de notas de texto e marcadores de página (ir para a página, apagar, criar nota).
 export default function ReaderPanel({ visible, page, quote, notes, pageMarks, label = 'Página', onAdd, onDeleteNote, onGoTo, onToggleMark, onClose }) {

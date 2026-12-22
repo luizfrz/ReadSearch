@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import ShareImageModal from './ShareImageModal';
-import { colors } from '../theme';
+import { colors } from '../../theme';
 
 // Barra que aparece ao tocar num parágrafo: marcar/desmarcar, compartilhar texto ou gerar imagem (Status).
 export default function HighlightBar({ marked, text, title, author, onMark, onShare, onClose }) {
